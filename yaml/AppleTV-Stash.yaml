@@ -86,6 +86,13 @@ geox-url:
   mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
   geoip: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat
   geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+  
+# ========================
+# NTP配置
+# ========================
+ntp:
+  enable: true
+  write-to-system: true
 
 # ========================
 # 入站代理配置
