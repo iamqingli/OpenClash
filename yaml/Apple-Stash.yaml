@@ -88,6 +88,13 @@ geox-url:
   geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
 
 # ========================
+# NTP配置
+# ========================
+ntp:
+  enable: true
+  write-to-system: true
+
+# ========================
 # 入站代理配置
 # ========================
 tun:
