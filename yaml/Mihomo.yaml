@@ -239,12 +239,12 @@ rules:
   - RULE-SET,Blizzard_Domain,游戏平台
   - RULE-SET,UBI_Domain,游戏平台
   - RULE-SET,Sony_Domain,游戏平台
-  - RULE-SET,Nintendo_Domain,游戏平台  
+  - RULE-SET,Nintendo_Domain,游戏平台
   # 加密货币规则
   - RULE-SET,OKX_Domain,加密货币
   - RULE-SET,Bybit_Domain,加密货币
   - RULE-SET,Binance_Domain,加密货币
-  - RULE-SET,OtherPay_Domain,加密货币  
+  - RULE-SET,OtherPay_Domain,加密货币
   # 国内外分流规则
   - RULE-SET,Apple_IP,Apple,no-resolve
   - RULE-SET,Google_IP,Google,no-resolve
