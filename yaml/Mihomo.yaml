@@ -18,9 +18,9 @@ PProviders: &PProviders {type: http, interval: 86400, health-check: {enable: tru
 # 未使用的订阅可整体删除
 # 订阅链接url填写订阅链接,双引号“”不要删除
 proxy-providers:
-  订阅地址1: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉", override: {skip-cert-verify: true}}
-  订阅地址2: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉", override: {skip-cert-verify: true}}
-  订阅地址3: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉", override: {skip-cert-verify: true}}
+  订阅地址1: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
+  订阅地址2: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
+  订阅地址3: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
 
 # 基础代理
 proxies:
@@ -39,7 +39,7 @@ skip-auth-prefixes:
 ipv6: true
 allow-lan: true
 bind-address: "*"
-log-level: info
+log-level: warning
 unified-delay: true
 tcp-concurrent: true
 keep-alive-idle: 600
@@ -63,7 +63,7 @@ secret: ""
 # ========================
 sniffer:
   enable: true
-  override-destination: false
+  override-destination: true
   parse-pure-ip: true
   sniff:
     QUIC: { ports: [443, 8443] }
@@ -86,8 +86,6 @@ sniffer:
 # ========================
 geox-url:
   mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
-  geoip: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat
-  geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
 
 # ========================
 # NTP配置
@@ -101,7 +99,7 @@ ntp:
 # ========================
 tun:
   enable: true
-  stack: mips
+  stack: mixed
   device: utun
   dns-hijack: [udp://any:53, tcp://any:53]
   auto-route: false 
@@ -109,7 +107,6 @@ tun:
   auto-detect-interface: false
   strict-route: false
   endpoint-independent-nat: true
-  route-exclude-address-set: [China_IP]
 
 # ========================
 # DNS 设置
@@ -141,15 +138,11 @@ dns:
     "rule-set:Private_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:China_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
   direct-nameserver-follow-policy: true
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
   fake-ip-filter:
     - rule-set:fakeipfilter_cn
     - rule-set:fakeipfilter_!cn
     - rule-set:Private_Domain
     - rule-set:China_Domain
-    - rule-set:Direct_Domain
   
 # ========================
 # 策略组定义
@@ -203,8 +196,8 @@ proxy-groups:
   - {name: 狮城自选, type: url-test, include-all: true, tolerance: 50, interval: 300, filter: "(?=.*(广新|新加坡|SG|坡|狮城|🇸🇬|Singapore)).*$", icon: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/Icons/Singapore.png"}
   # 全球
   - {name: 全球, type: fallback, interval: 300, lazy: false, proxies: [全球手选, 全球自选], icon: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/Icons/world.png"}
-  - {name: 全球手选, type: select, include-all: true, filter: "^((?!(🟢 直连|🔴 拒绝|广港|香港|HK|Hong Kong|🇭🇰|HongKong|广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广美|美|US|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|拉斯|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸)).)*$", icon: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/Icons/world.png"}
-  - {name: 全球自选, type: url-test, include-all: true, tolerance: 50, interval: 300, filter: "^((?!(🟢 直连|🔴 拒绝|广港|香港|HK|Hong Kong|🇭🇰|HongKong|广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广美|美|US|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|拉斯|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸)).)*$", icon: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/Icons/world.png"}
+  - {name: 全球手选, type: select, include-all: true, filter: "^((?!(🟢 直连|🔴 拒绝|广港|香港|HK|Hong Kong|🇭🇰|HongKong|广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广美|美|US|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|拉斯|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$", icon: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/Icons/world.png"}
+  - {name: 全球自选, type: url-test, include-all: true, tolerance: 50, interval: 300, filter: "^((?!(🟢 直连|🔴 拒绝|广港|香港|HK|Hong Kong|🇭🇰|HongKong|广台|台湾|台灣|TW|Tai Wan|🇹🇼|TaiWan|Taiwan|广日|日本|JP|川日|东京|大阪|泉日|埼玉|沪日|深日|🇯🇵|Japan|广新|新加坡|SG|坡|狮城|🇸🇬|Singapore|广美|美|US|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|拉斯|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).)*$", icon: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/Icons/world.png"}
 
 # ========================
 # 规则引擎（rules）
