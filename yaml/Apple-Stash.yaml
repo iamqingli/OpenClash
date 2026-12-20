@@ -19,7 +19,6 @@ PProviders: &PProviders {type: http, interval: 86400, health-check: {enable: tru
 proxy-providers:
   订阅地址1: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
   订阅地址2: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
-  订阅地址3: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
 
 # 基础代理
 proxies:
