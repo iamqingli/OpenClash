@@ -2,7 +2,7 @@
 # Mihomo Windows 专用配置（故障转移带 Reject 策略组）
 # ========================
 # 适用于 Clash Verge Rev / Mihomo Party / Windows 裸跑 Mihomo 内核
-# 注意：Windows 开启 TUN 模式需在客户端开启「服务模式 (Service Mode)」或以管理员身份运行
+# 注意：Windows 开启 TUN 模式需在客户端开启「服务模式 (Service Mode)」以管理员身份运行
 # ========================
 
 # ========================
@@ -18,7 +18,7 @@ PProviders: &PProviders {type: http, interval: 86400, health-check: {enable: tru
 # ========================
 # 将下方引号内的占位符替换为你的实际订阅链接；如需多机场，按同样格式新增行即可
 proxy-providers:
-  订阅地址1: {<<: *PProviders, url: "https://你的订阅地址"}
+  订阅地址1: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
 
 # 基础代理
 proxies:
@@ -57,6 +57,7 @@ secret: ""
 # ========================
 sniffer:
   enable: true
+  force-dns-mapping: true
   override-destination: true
   parse-pure-ip: true
   sniff:
@@ -108,6 +109,8 @@ tun:
 # ========================
 dns:
   enable: true
+  use-hosts: true
+  use-system-hosts: true
   cache-algorithm: arc
   respect-rules: true
   ipv6: true
@@ -123,8 +126,9 @@ dns:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
   direct-nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+    - system
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
     - https://1.1.1.1/dns-query#自动选择
     - https://dns.google/dns-query#自动选择
@@ -132,7 +136,8 @@ dns:
     "rule-set:fakeipfilter_cn": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:Private_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:China_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-  direct-nameserver-follow-policy: true
+    "rule-set:Direct_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  direct-nameserver-follow-policy: false
   fake-ip-filter:
     - rule-set:fakeipfilter_cn
     - rule-set:fakeipfilter_!cn
@@ -202,6 +207,7 @@ rules:
   - RULE-SET,Block_Domain,拒绝访问
   - RULE-SET,Private_ip,国内流量,no-resolve
   - RULE-SET,Private_Domain,国内流量
+  - RULE-SET,Direct_Domain,国内流量
   - RULE-SET,Proxy_Domain,国外流量
   # 流媒体规则
   - RULE-SET,Emby_Domain,流媒体
@@ -246,7 +252,6 @@ rules:
   - RULE-SET,Netflix_IP,Netflix,no-resolve
   - RULE-SET,Telegram_IP,Telegram,no-resolve
   - RULE-SET,geolocation-!cn_Domain,国外流量
-  - RULE-SET,Direct_Domain,国内流量
   - RULE-SET,China_Domain,国内流量
   - RULE-SET,China_IP,国内流量,no-resolve
   # 兜底规则
