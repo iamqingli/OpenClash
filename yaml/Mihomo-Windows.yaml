@@ -1,8 +1,8 @@
 # ========================
-# Mihomo Windows 专用配置（故障转移带 Reject 策略组）
+# Mihomo Windows 专用配置（Redir-Host 模式 · 彻底去除 Fake-IP）
 # ========================
 # 适用于 Clash Verge Rev / Mihomo Party / Windows 裸跑 Mihomo 内核
-# 注意：Windows 开启 TUN 模式需在客户端开启「服务模式 (Service Mode)」以管理员身份运行
+# 注意：Windows 开启 TUN 模式需在客户端开启「服务模式 (Service Mode)」或以管理员身份运行
 # ========================
 
 # ========================
@@ -16,7 +16,7 @@ PProviders: &PProviders {type: http, interval: 86400, health-check: {enable: tru
 # ========================
 # 节点订阅链接
 # ========================
-# 将下方引号内的占位符替换为你的实际订阅链接；如需多机场，按同样格式新增行即可；
+# 将下方引号内的占位符替换为你的实际订阅链接；如需多机场，按同样格式新增行即可
 proxy-providers:
   订阅地址1: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
   订阅地址2: {<<: *PProviders, url: "机场订阅填到这里，两端引号不要去掉"}
@@ -38,10 +38,10 @@ unified-delay: true
 tcp-concurrent: true
 keep-alive-idle: 600
 keep-alive-interval: 15
-# 策略组选择和 fakeip 缓存，记住选择的节点和策略组、Fake-IP 映射
+# 仅记住策略组选择，关闭 Fake-IP 缓存避免旧映射残留
 profile:
   store-selected: true
-  store-fake-ip: true
+  store-fake-ip: false
 
 # ========================
 # 控制面板（仅监听本机回环，保障 Windows 本地安全）
@@ -54,7 +54,7 @@ external-ui-url: "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-
 secret: ""
 
 # ========================
-# 流量嗅探
+# 流量嗅探（Redir-Host 模式下配合反查域名精准分流）
 # ========================
 sniffer:
   enable: true
@@ -106,7 +106,7 @@ tun:
   endpoint-independent-nat: true
 
 # ========================
-# DNS 设置
+# DNS 设置（Redir-Host 真实 IP 解析）
 # ========================
 dns:
   enable: true
@@ -115,10 +115,7 @@ dns:
   cache-algorithm: arc
   respect-rules: true
   ipv6: true
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.0/16
-  fake-ip-range6: 2001:2::1/64
-  fake-ip-filter-mode: blacklist
+  enhanced-mode: redir-host
   default-nameserver:
     - 114.114.114.114
     - 119.29.29.29
@@ -127,23 +124,16 @@ dns:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
   direct-nameserver:
-    - system
-    - 223.5.5.5
-    - 119.29.29.29
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
   nameserver:
     - https://1.1.1.1/dns-query#自动选择
     - https://dns.google/dns-query#自动选择
   nameserver-policy:
-    "rule-set:fakeipfilter_cn": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-    "rule-set:Private_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+    "rule-set:Direct_Domain": [system]
+    "rule-set:Private_Domain": [system]
     "rule-set:China_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-    "rule-set:Direct_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-  direct-nameserver-follow-policy: false
-  fake-ip-filter:
-    - rule-set:fakeipfilter_cn
-    - rule-set:fakeipfilter_!cn
-    - rule-set:Private_Domain
-    - rule-set:China_Domain
+  direct-nameserver-follow-policy: true
 
 # ========================
 # 策略组定义
@@ -266,12 +256,9 @@ rule-anchor:
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
   domain: &domain {type: http, interval: 86400, behavior: domain, format: mrs}
   class: &class {type: http, interval: 86400, behavior: classical, format: text}
-  domain_text: &domain_text {type: http, interval: 86400, behavior: domain, format: text}
 
 rule-providers:
   # 优先匹配规则
-  fakeipfilter_cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/list/fakeipfilter-cn.list"}
-  fakeipfilter_!cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/list/fakeipfilter_!cn.list"}
   Block_Domain: {<<: *class, url: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/list/Block.list"}
   Private_Domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"}
   Proxy_Domain: {<<: *class, url: "https://raw.githubusercontent.com/iamqingli/OpenClash/refs/heads/main/list/Proxy.list"}
