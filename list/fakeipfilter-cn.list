@@ -115,9 +115,3 @@ stun.*.cn
 stun.*.*.cn
 #Steam 国内 CDN
 alibaba.cdn.steampipe.steamcontent.com
-#公司网
-+.cntcc.cn
-+.cncec.cn
-+.tcc-adn.com
-+.cncecoa.com
-+.china-tcc.com
