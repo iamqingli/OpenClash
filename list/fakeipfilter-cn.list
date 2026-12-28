@@ -115,3 +115,7 @@ stun.*.cn
 stun.*.*.cn
 #Steam 国内 CDN
 alibaba.cdn.steampipe.steamcontent.com
+# tracker
++.ubits.club
++.ourbits.club
++.hhanclub.net
