@@ -1,9 +1,9 @@
 # ========================
 # Clash Smart 策略
 # ========================
-内核版本要求：仅在 Mihomo Smart 分支内核（如 OpenClash 里的 Smart 内核）中受支持，标准版 Mihomo 内核会直接报错无法启动。
+# 内核版本要求：仅在 Mihomo Smart 分支内核（如 OpenClash 里的 Smart 内核）中受支持，标准版 Mihomo 内核会直接报错无法启动。
 # ========================
-LightGBM 模型文件：所有智选组均开启了 uselightgbm: true，请确保运行目录中已下载对应的模型文件（如 Model.bin），否则模型推理不会生效。
+# LightGBM 模型文件：所有智选组均开启了 uselightgbm: true，请确保运行目录中已下载对应的模型文件（如 Model.bin），否则模型推理不会生效。
 # ========================
 # 注意规则在满足自己需求情况下，尽量做到精简，不要过度复杂，以免影响性能
 # ========================
@@ -63,6 +63,7 @@ secret: ""
 # ========================
 sniffer:
   enable: true
+  force-dns-mapping: true
   override-destination: true
   parse-pure-ip: true
   sniff:
@@ -119,7 +120,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/16
   fake-ip-range6: 2001:2::1/64
-  fake-ip-filter-mode: blacklist
+  fake-ip-filter-mode: rule
   default-nameserver:
     - 114.114.114.114
     - 119.29.29.29
@@ -134,16 +135,18 @@ dns:
     - https://1.1.1.1/dns-query#Smart智选
     - https://dns.google/dns-query#Smart智选
   nameserver-policy:
+    "rule-set:Direct_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:fakeipfilter_cn": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:Private_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
-    "rule-set:Direct_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:China_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
   direct-nameserver-follow-policy: true
   fake-ip-filter:
-    - rule-set:fakeipfilter_cn
-    - rule-set:fakeipfilter_!cn
-    - rule-set:Private_Domain
-    - rule-set:China_Domain
+    - RULE-SET,fakeipfilter_cn,real-ip
+    - RULE-SET,fakeipfilter_!cn,real-ip
+    - RULE-SET,Private_Domain,real-ip
+    - RULE-SET,China_Domain,real-ip
+    - RULE-SET,Direct_Domain,real-ip
+    - MATCH,fake-ip
 
 # ========================
 # 策略组定义
