@@ -136,6 +136,7 @@ dns:
   nameserver-policy:
     "rule-set:fakeipfilter_cn": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:Private_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+    "rule-set:Direct_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
     "rule-set:China_Domain": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
   direct-nameserver-follow-policy: true
   fake-ip-filter:
@@ -205,6 +206,7 @@ rules:
   # 优先级高的规则
   - RULE-SET,Private_ip,国内流量,no-resolve
   - RULE-SET,Private_Domain,国内流量
+  - RULE-SET,Direct_Domain,国内流量
   - RULE-SET,Proxy_Domain,国外流量
   # 流媒体规则
   - RULE-SET,Emby_Domain,流媒体
@@ -249,7 +251,6 @@ rules:
   - RULE-SET,Netflix_IP,Netflix,no-resolve
   - RULE-SET,Telegram_IP,Telegram,no-resolve
   - RULE-SET,geolocation-!cn_Domain,国外流量
-  - RULE-SET,Direct_Domain,国内流量
   - RULE-SET,China_Domain,国内流量
   - RULE-SET,China_IP,国内流量,no-resolve
   # 兜底规则
